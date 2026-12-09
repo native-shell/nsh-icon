@@ -38,7 +38,7 @@ jobs:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
         run: |
           for crate in nsh-icon nsh-icon-lucide nsh-icon-heroicons nsh-icon-tabler nsh-icon-phosphor nsh-icon-remix; do
-            if curl -sf -A "nsh-icon-release (github.com/huacnlee/nsh-icon)" \
+            if curl -sf -A "nsh-icon-release (github.com/native-shell/nsh-icon)" \
                 "https://crates.io/api/v1/crates/$crate/$VERSION" > /dev/null; then
               echo "$crate $VERSION is already published"
             else
