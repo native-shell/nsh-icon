@@ -74,3 +74,17 @@ fn an_svg_file_becomes_a_compact_uri() {
         "data:image/svg+xml,%3Csvg viewBox='0 0 24 24'%3E%3Cpath d='M5 12l-2 0'/%3E%3C/svg%3E"
     );
 }
+
+#[test]
+fn web_only_colors_become_plain_ones() {
+    // Wonder's badges: an accent a web page may override, else oklch.
+    let wonder = "<svg viewBox=\"0 0 16 16\"><path d=\"M1 1\" fill=\"var(--wonder-icon-accent, oklch(0.62 0.236 314.941))\"/></svg>";
+    let accent = nsh_icon_codegen::oklch_hex(0.62, 0.236, 314.941);
+    assert_eq!(
+        data_uri("clock-badge", wonder),
+        format!("data:image/svg+xml,%3Csvg viewBox='0 0 16 16'%3E%3Cpath d='M1 1' fill='{}'/%3E%3C/svg%3E", accent.replace('#', "%23"))
+    );
+    assert_eq!(nsh_icon_codegen::oklch_hex(1.0, 0.0, 0.0), "#ffffff");
+    assert_eq!(nsh_icon_codegen::oklch_hex(0.0, 0.0, 0.0), "#000000");
+    assert_eq!(nsh_icon_codegen::oklch_hex(0.6279554, 0.2576833, 29.2338851), "#ff0000");
+}

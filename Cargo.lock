@@ -1280,6 +1280,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nsh-icon-wonder"
+version = "0.2.4"
+dependencies = [
+ "nsh-core",
+ "nsh-icon",
+]
+
+[[package]]
 name = "nsh-macros"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

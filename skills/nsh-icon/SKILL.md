@@ -1,6 +1,6 @@
 ---
 name: nsh-icon
-description: 'Icons in Native Shell (NSH) apps with the nsh-icon nshm and its icon sets: Lucide (nsh-icon-lucide), Heroicons (nsh-icon-heroicons), Tabler (nsh-icon-tabler), Phosphor (nsh-icon-phosphor) and Remix Icon (nsh-icon-remix). Rust: icon(Lucide::Search), labeled_icon(); TSX: <Icon icon={Search} /> from "nsh-icon", icons from "nsh-icon-lucide". Only the icons used reach the binary and bundle. Use whenever an NSH app shows an icon or glyph: a button, toolbar, menu, list row, tab, empty state, status or indicator. Never draw icons with characters or emoji.'
+description: 'Icons in Native Shell (NSH) apps with the nsh-icon nshm and its icon sets: Lucide (nsh-icon-lucide), Heroicons (nsh-icon-heroicons), Tabler (nsh-icon-tabler), Phosphor (nsh-icon-phosphor), Remix Icon (nsh-icon-remix) and Wonder Icons (nsh-icon-wonder). Rust: icon(Lucide::Search), labeled_icon(); TSX: <Icon icon={Search} /> from "nsh-icon", icons from "nsh-icon-lucide". Only the icons used reach the binary and bundle. Use whenever an NSH app shows an icon or glyph: a button, toolbar, menu, list row, tab, empty state, status or indicator. Never draw icons with characters or emoji.'
 ---
 
 # Icons in NSH apps: nsh-icon
@@ -27,6 +27,7 @@ nsh add nsh-icon-lucide   # nsh add takes one nshm per command
 | Tabler | `nsh-icon-tabler` | `Tabler` | `Home`, `HomeFilled` |
 | Phosphor | `nsh-icon-phosphor` | `Phosphor` | `House`, `HouseBold`, `HouseFill`, `HouseDuotone`, `HouseLight`, `HouseThin` |
 | Remix Icon | `nsh-icon-remix` | `Remix` | `HomeLine`, `HomeFill` |
+| Wonder Icons | `nsh-icon-wonder` | `Wonder` | `Plus` (24), `Plus20`, `Plus16`: pick the size it is shown at |
 
 Keep one set, and one style of it, throughout an app.
 

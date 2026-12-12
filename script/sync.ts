@@ -87,6 +87,12 @@ const SOURCES: Record<string, SetSource> = {
     },
     license: "License",
   },
+  wonder: {
+    // icons/<size>/<name>.svg, each size drawn on its own grid: 24 is the name
+    // (`plus`), 20 and 16 a suffix (`plus-20`, `plus-16`).
+    icon: (path) => svg(path, "icons/24") ?? svg(path, "icons/20", "-20") ?? svg(path, "icons/16", "-16"),
+    license: "LICENSE",
+  },
 };
 
 async function sync(set: string, check: boolean, archive?: string) {

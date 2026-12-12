@@ -96,7 +96,7 @@ Commit subjects and pull request titles name the area first, then say what chang
 
 - The area is the part of nsh-icon the change is about, in lower case: `icon` (the `Icon` type, `icon()`,
   `labeled_icon()`, `icon_set!`), `tsx` (the native module and `<Icon>`), a set by its name (`lucide`, `heroicons`,
-  `tabler`, `phosphor`, `remix`), `sets` for a change to every set, or `codegen`, `sync`, `examples`, `skills`,
+  `tabler`, `phosphor`, `remix`, `wonder`), `sets` for a change to every set, or `codegen`, `sync`, `examples`, `skills`,
   `docs`, `ci`, `release`. Name one area only: for a change that spans several, name the part it is mostly about.
 - The sentence starts with a capital letter, uses the imperative mood, has no trailing period and fits in about 72
   characters with its area. It says what the change does for an app, not which files moved.
