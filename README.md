@@ -146,7 +146,7 @@ bundle (`nsh build --release`) is 6.1 KB of JavaScript and holds those 9 icons, 
 sets export.
 
 The published crates hold generated sources, not SVG files: about 0.3 MB compressed for Lucide and
-Heroicons, 1 MB for Tabler and Remix, 2.2 MB for Phosphor, 0.5 MB for Wonder (filled paths, three drawings of each icon). An icon's SVG takes about 300 to 1,500 bytes.
+Heroicons, 1 MB for Tabler and Remix, 2.2 MB for Phosphor, 0.8 MB for Wonder (filled paths, three drawings of each icon). An icon's SVG takes about 300 to 1,500 bytes.
 Binary size is not memory use: drawing an icon also allocates for parsing and rasterizing it, as any SVG
 does.
 
