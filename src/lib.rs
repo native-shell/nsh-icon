@@ -13,6 +13,7 @@
 //! | [Tabler Icons](https://tabler.io/icons) | `nsh-icon-tabler` | `Tabler::Search` | `"nsh-icon-tabler"` |
 //! | [Phosphor](https://phosphoricons.com) | `nsh-icon-phosphor` | `Phosphor::MagnifyingGlass` | `"nsh-icon-phosphor"` |
 //! | [Remix Icon](https://remixicon.com) | `nsh-icon-remix` | `Remix::SearchLine` | `"nsh-icon-remix"` |
+//! | [Wonder Icons](https://wonder.design/icons) | `nsh-icon-wonder` | `Wonder::Search` | `"nsh-icon-wonder"` |
 //!
 //! In Rust:
 //!

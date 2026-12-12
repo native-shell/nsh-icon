@@ -82,6 +82,16 @@ pub const SETS: &[SetSpec] = &[
         styles: "Two styles, as suffixes of the name: line (`HomeLine`) and fill (`HomeFill`). \
                  Names that start with a digit start with `Icon` (`Icon24HoursFill`).",
     },
+    SetSpec {
+        id: "wonder",
+        ty: "Wonder",
+        title: "Wonder Icons",
+        home: "https://wonder.design/icons",
+        page: None,
+        license: "MIT",
+        styles: "Three sizes, each drawn on its own grid, as suffixes of the name: 24 (no suffix: `Plus`), \
+                 20 (`Plus20`) and 16 (`Plus16`). Use the one closest to the size it is shown at.",
+    },
 ];
 
 /// One icon of a set.
@@ -179,6 +189,7 @@ pub fn data_uri(name: &str, svg: &str) -> String {
         }
     }
     let markup = collapsed.replace("> <", "><").replace(" />", "/>").replace(" >", ">");
+    let markup = plain_colors(name, &markup);
     let root_end = markup.find('>').unwrap();
     let mut root = markup[..root_end].to_owned();
     for attribute in ["class", "aria-hidden", "data-slot"] {
@@ -198,6 +209,66 @@ pub fn data_uri(name: &str, svg: &str) -> String {
         }
     }
     uri
+}
+
+/// The colors a set writes for a web page, as every NSH backend reads them:
+/// a CSS custom property's fallback (`var(--accent, X)` is `X`: an app sets no
+/// property in an SVG image) and `oklch(L C H)` as `#rrggbb`.
+fn plain_colors(name: &str, markup: &str) -> String {
+    let mut text = markup.to_owned();
+    while let Some(start) = text.find("var(") {
+        let inner = &text[start + 4..];
+        let mut depth = 1;
+        let end = inner
+            .char_indices()
+            .find(|&(_, c)| {
+                depth += match c {
+                    '(' => 1,
+                    ')' => -1,
+                    _ => 0,
+                };
+                depth == 0
+            })
+            .unwrap_or_else(|| panic!("{name}: unclosed var("))
+            .0;
+        let fallback = inner[..end]
+            .split_once(',')
+            .unwrap_or_else(|| panic!("{name}: var() without a fallback"))
+            .1
+            .trim()
+            .to_owned();
+        text = format!("{}{fallback}{}", &text[..start], &inner[end + 1..]);
+    }
+    while let Some(start) = text.find("oklch(") {
+        let end = start + text[start..].find(')').unwrap_or_else(|| panic!("{name}: unclosed oklch("));
+        let values: Vec<f64> = text[start + 6..end]
+            .split_whitespace()
+            .map(|v| v.parse().unwrap_or_else(|_| panic!("{name}: oklch({v})")))
+            .collect();
+        let [l, c, h] = values[..] else { panic!("{name}: oklch takes L C H") };
+        text = format!("{}{}{}", &text[..start], oklch_hex(l, c, h), &text[end + 1..]);
+    }
+    text
+}
+
+/// `oklch(L C H)` (L 0 to 1, H in degrees) in sRGB, `#rrggbb`, clamped.
+pub fn oklch_hex(l: f64, c: f64, h: f64) -> String {
+    let (a, b) = (c * h.to_radians().cos(), c * h.to_radians().sin());
+    let l_ = (l + 0.3963377774 * a + 0.2158037573 * b).powi(3);
+    let m_ = (l - 0.1055613458 * a - 0.0638541728 * b).powi(3);
+    let s_ = (l - 0.0894841775 * a - 1.2914855480 * b).powi(3);
+    let linear = [
+        4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
+        -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
+        -0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_,
+    ];
+    let mut hex = String::from("#");
+    for v in linear {
+        let v = v.clamp(0.0, 1.0);
+        let srgb = if v <= 0.0031308 { 12.92 * v } else { 1.055 * v.powf(1.0 / 2.4) - 0.055 };
+        let _ = write!(hex, "{:02x}", (srgb * 255.0).round() as u8);
+    }
+    hex
 }
 
 /// Reads `sets/<id>/`: `set.json`, the SVG files of `icons/` and
