@@ -92,6 +92,16 @@ pub const SETS: &[SetSpec] = &[
         styles: "Three sizes, each drawn on its own grid, as suffixes of the name: 24 (no suffix: `Plus`), \
                  20 (`Plus20`) and 16 (`Plus16`). Use the one closest to the size it is shown at.",
     },
+    SetSpec {
+        id: "kubai",
+        ty: "Kubai",
+        title: "Kubai Icons",
+        home: "https://icons.kubai.design",
+        page: None,
+        license: "MIT",
+        styles: "Two styles, as suffixes of the name: line (24, no suffix: `Search`) and duotone \
+                 (16, back layer at 40% opacity: `SearchDuotone`).",
+    },
 ];
 
 /// One icon of a set.

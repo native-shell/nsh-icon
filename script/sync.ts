@@ -93,6 +93,10 @@ const SOURCES: Record<string, SetSource> = {
     icon: (path) => svg(path, "icons/24") ?? svg(path, "icons/20", "-20") ?? svg(path, "icons/16", "-16"),
     license: "LICENSE",
   },
+  kubai: {
+    icon: (path) => svg(path, "svg-line") ?? svg(path, "svg-duotone-mono", "-duotone"),
+    license: "LICENSE",
+  },
 };
 
 async function sync(set: string, check: boolean, archive?: string) {

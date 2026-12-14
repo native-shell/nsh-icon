@@ -1248,6 +1248,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nsh-icon-kubai"
+version = "0.2.4"
+dependencies = [
+ "nsh-core",
+ "nsh-icon",
+]
+
+[[package]]
 name = "nsh-icon-lucide"
 version = "0.2.5"
 dependencies = [

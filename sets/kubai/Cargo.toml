@@ -1,0 +1,22 @@
+[package]
+name = "nsh-icon-kubai"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "Kubai Icons for Native Shell (NSH) apps, drawn by nsh-icon: only the icons an app uses go into its binary and bundle"
+repository.workspace = true
+keywords = ["nsh", "nshm", "icons", "kubai", "svg"]
+categories.workspace = true
+include = ["/Cargo.toml", "/LICENSE", "/nsh.json", "/set.json", "/src/**", "/tsx/**"]
+
+[lib]
+name = "nsh_icon_kubai"
+
+[features]
+# `Kubai::ALL` and `Kubai::from_name`, a lookup by name over the whole set: it
+# links every icon. `icon_set!` links only the icons it lists.
+all = []
+
+[dependencies]
+nsh-core.workspace = true
+nsh-icon.workspace = true
