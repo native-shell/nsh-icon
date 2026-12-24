@@ -12,6 +12,7 @@ the sets it adds are downloaded and built.
 | [Phosphor](https://phosphoricons.com) 2.1.1 | `nsh-icon-phosphor` | 9,072 | 6 weights | `Phosphor::MagnifyingGlass` | `"nsh-icon-phosphor"` |
 | [Remix Icon](https://remixicon.com) 4.8.0 | `nsh-icon-remix` | 3,188 | line, fill | `Remix::SearchLine` | `"nsh-icon-remix"` |
 | [Wonder Icons](https://wonder.design/icons) 0.1.2 | `nsh-icon-wonder` | 999 | 24, 20 and 16px drawings | `Wonder::Search` | `"nsh-icon-wonder"` |
+| [Kubai Icons](https://icons.kubai.design) 0.23.1 | `nsh-icon-kubai` | 2,252 | line, duotone | `Kubai::Search` | `"nsh-icon-kubai"` |
 
 `nsh-icon` itself holds no icons: it draws them (`Icon`, `icon()`, `labeled_icon()`, `icon_set!`, and the TSX
 `<Icon>`). Each set is a crate of its own that depends on it.
@@ -37,6 +38,7 @@ Icons are named as upstream, in PascalCase, the way [shadcn.io](https://www.shad
 | Phosphor | `House`, `HouseThin`, `HouseLight`, `HouseBold`, `HouseFill`, `HouseDuotone` |
 | Remix | `HomeLine`, `HomeFill`; names that start with a digit start with `Icon` (`Icon24HoursFill`) |
 | Wonder | `Plus` (drawn for 24), `Plus20`, `Plus16`: each size drawn on its own grid; use the one nearest the `size`. Two badge icons (`ClockBadge`, `CommentBadge`) keep upstream's purple dot |
+| Kubai | `Search` (line), `SearchDuotone`: 1,444 line and 808 duotone icons, so not every icon has both |
 
 Rename an import that clashes with another one: `import { Image as ImageIcon } from "nsh-icon-lucide"`.
 
@@ -61,7 +63,7 @@ import { Search, Settings } from "nsh-icon-lucide";
 | --- | --- | --- | --- |
 | `icon` | `string` | required | An icon of a set, or the URL / `data:` URI of any SVG drawn with `currentColor` |
 | `size` | `number` | `16` | Width and height in points |
-| `strokeWidth` | `number` | the set's | Line width in the icon's units, for a stroked icon (Lucide, Tabler outline, Heroicons outline) |
+| `strokeWidth` | `number` | the set's | Line width in the icon's units, for a stroked icon (Lucide, Tabler outline, Heroicons outline, Kubai line) |
 | `label` | `string` | none | What screen readers say. Without it the icon is decorative and hidden from them |
 
 The color is the text color: tint an icon with a `text-*` class on it or on a view around it.
@@ -146,7 +148,7 @@ bundle (`nsh build --release`) is 6.1 KB of JavaScript and holds those 9 icons, 
 sets export.
 
 The published crates hold generated sources, not SVG files: about 0.3 MB compressed for Lucide and
-Heroicons, 1 MB for Tabler and Remix, 2.2 MB for Phosphor, 0.8 MB for Wonder (filled paths, three drawings of each icon). An icon's SVG takes about 300 to 1,500 bytes.
+Heroicons, 1 MB for Tabler and Remix, 2.2 MB for Phosphor, 0.8 MB for Wonder (filled paths, three drawings of each icon) and Kubai. An icon's SVG takes about 300 to 1,500 bytes.
 Binary size is not memory use: drawing an icon also allocates for parsing and rasterizing it, as any SVG
 does.
 
@@ -190,4 +192,4 @@ NSH_ICON_UPDATE=1 cargo test -p nsh-icon-codegen  # regenerate src/icons.rs and 
 
 `nsh-icon`: Apache-2.0 ([LICENSE](LICENSE)). Each set crate is under its icons' license, in
 `sets/<set>/LICENSE`: Lucide ISC (its Feather-derived icons MIT), Heroicons, Tabler and Phosphor MIT,
-Remix Icon Apache-2.0 (4.8.0, the last release under it), Wonder Icons MIT.
+Remix Icon Apache-2.0 (4.8.0, the last release under it), Wonder Icons and Kubai Icons MIT.
